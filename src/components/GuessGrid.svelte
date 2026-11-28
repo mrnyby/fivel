@@ -25,14 +25,14 @@
                 on:click={handleCellClick}
                 data-guess-index={i}
                 data-character-index={j}
-                class="guess-cell"
+                class=guess-cell
                 class:active={
                     $gameConfig !== null
                     && !$guessIsCorrect
                     && $nextGuessIndex === i
                     && $activeCharacterIndex === j
                 }
-                class:invalid={!guess.isValid && character.value !== ""}
+                class:invalid={!guess.isValid}
                 class:submitted={guess.isSubmitted}
                 class:green={character.color === GuessCharacterColor.Green}
                 class:yellow={character.color === GuessCharacterColor.Yellow}
@@ -49,12 +49,12 @@
 
 <style>
     .active {
-        border-color: var(--color-gray);
+        border-color: var(--color-dark-gray) !important;
     }
 
     @media (prefers-color-scheme: dark) {
         .active {
-            border-color: var(--color-dark-gray);
+            border-color: var(--color-darker-gray);
         }
     }
 

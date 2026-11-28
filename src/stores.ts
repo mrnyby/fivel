@@ -41,8 +41,13 @@ const _createGuesses = () => {
         deleteCharacter: () => update(guesses => {
             if (!isBlocked()) {
                 const index = get(activeCharacterIndex);
-                guesses[nGuesses].deleteCharacter(index);
-                activeCharacterIndex.decrement();
+                const guess = guesses[nGuesses];
+                if (guess.characters.at(index)?.value === "") {
+                    guess.deleteCharacter(Math.max(index - 1, 0));
+                    activeCharacterIndex.decrement();
+                } else {
+                    guess.deleteCharacter(index);
+                }
             }
 
             return guesses;

@@ -2,8 +2,7 @@
     import {
         createGameDialogIsVisible,
         gameConfig,
-        guessesAreExhausted,
-        guessIsCorrect,
+        gameIsOver,
         postGameDialogIsVisible,
     } from "../stores";
 
@@ -24,7 +23,7 @@
     >
         New Game
     </button>
-    {#if $guessesAreExhausted || $guessIsCorrect}
+    {#if $gameIsOver}
         <span class="spacer">|</span>
         <button class="link-button" on:click={handleViewResultsClick}>
             View Results

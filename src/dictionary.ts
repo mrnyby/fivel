@@ -12807,6 +12807,7 @@ const dictionary = [
     "yogin",
     "yogis",
     "yoick",
+    "yoink",
     "yojan",
     "yoked",
     "yokel",

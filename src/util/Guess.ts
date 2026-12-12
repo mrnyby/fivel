@@ -1,8 +1,11 @@
 import dictionary from "../dictionary";
 import GuessCharacterColor from "./GuessCharacterColor";
 
+// Maybe one day you will want to do weird Fivel variants after solving every 5 letter word....
+export const WORD_LENGTH = 5
+
 export default class Guess {
-    characters = Array.from({ length: 5 }, () => ({ value: "", color: GuessCharacterColor.Gray }));
+    characters = Array.from({ length: WORD_LENGTH }, () => ({ value: "", color: GuessCharacterColor.Gray }));
 
     private _isSubmitted = false;
     private _isValid = true;
@@ -16,7 +19,7 @@ export default class Guess {
     }
 
     setCharacter(index: number, character: string) {
-        if (index < 0 || index > 4) {
+        if (index < 0 || index > WORD_LENGTH - 1) {
             return;
         }
 
@@ -25,7 +28,7 @@ export default class Guess {
     }
 
     deleteCharacter(index: number) {
-        if (index < 0 || index > 4) {
+        if (index < 0 || index > WORD_LENGTH - 1) {
             return;
         }
 

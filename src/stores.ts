@@ -21,8 +21,7 @@ const _createGuesses = () => {
     const { subscribe, update } = writable(Array.from({ length: 6 }, () => new Guess()));
     const isBlocked = () =>
         get(gameConfig)?.word === undefined
-        || get(guessIsCorrect)
-        || get(guessesAreExhausted)
+        || get(gameIsOver)
         || get(createGameDialogIsVisible)
         || get(postGameDialogIsVisible);
 
@@ -144,6 +143,7 @@ export const activeCharacterIndex = _createActiveCharacterIndex();
 export const guesses = _createGuesses();
 export const guessesAreExhausted = derived(guesses, $guesses => $guesses.every(guess => guess.isSubmitted));
 export const guessIsCorrect = derived(guesses, $guesses => $guesses.find(guess => guess.isCorrect()) !== undefined);
+export const gameIsOver = derived([guessIsCorrect, guessesAreExhausted], ([youWin, youLose]) => youWin || youLose);
 export const keyColors = _createKeyColors();
 export const nextGuessIndex = derived(guesses, $guesses => $guesses.findIndex(guess => !guess.isSubmitted));
 export const gameConfig = readable(

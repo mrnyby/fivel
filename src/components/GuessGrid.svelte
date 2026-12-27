@@ -8,7 +8,6 @@
     const handleCellClick = (event: Event) => {
         const eventElement = event.currentTarget as HTMLElement;
 
-        console.log(eventElement.dataset.guessIndex);
         if (parseInt(eventElement.dataset.guessIndex ?? "") !== $nextGuessIndex) {
             return;
         }
@@ -50,21 +49,25 @@
 </div>
 
 <style>
+    .guess-grid {
+        margin-bottom: 8px;
+    }
+
     .active {
-        border-color: var(--color-dark-gray) !important;
+        border-color: var(--color-dark-gray);
+    }
+
+    .invalid {
+        border-color: var(--color-red);
+    }
+
+    .active.invalid {
+        border-color: var(--color-dark-red);
     }
 
     @media (prefers-color-scheme: dark) {
         .active {
             border-color: var(--color-darker-gray);
         }
-    }
-
-    .guess-grid {
-        margin-bottom: 8px;
-    }
-
-    .invalid {
-        border-color: var(--color-red);
     }
 </style>

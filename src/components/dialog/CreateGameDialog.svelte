@@ -7,15 +7,18 @@
     import GameConfig from "../../util/GameConfig";
     import Dialog from "./Dialog.svelte";
 
-    let errorMessage = "";
-    let gameId = "";
-    let hint = "";
-    let isPopoverOpen = false;
-    let link = "";
-    let popoverTimeout: number;
-    let word = "";
+    let errorMessage = $state("");
+    let gameId = $state("");
+    let hint = $state("");
+    let isPopoverOpen = $state(false);
+    let link = $state("");
+    let word = $state("");
 
-    const handleSubmit = () => {
+    let popoverTimeout: number;
+
+    const handleSubmit = (event: Event) => {
+        event.preventDefault();
+
         errorMessage = "";
         link = "";
 
@@ -48,7 +51,7 @@
 </script>
 
 <Dialog isVisibleStore={createGameDialogIsVisible} title="Create a Puzzle">
-    <form on:submit|preventDefault={handleSubmit}>
+    <form onsubmit={handleSubmit}>
         <label for="word">Enter a five-letter word, then share the link!</label>
         <div class="action-input">
             <input bind:value={word} id="word" autocomplete="off" maxlength="5">
@@ -67,7 +70,7 @@
             <input bind:value={gameId} class="small-text" placeholder="Game ID" autocomplete="off">
         </details>
     </form>
-    <span class="result" class:error={errorMessage.length > 0}>
+    <span class={[ "result", { error: errorMessage.length > 0 } ]}>
         {#if errorMessage.length > 0}
             <span in:fade={FADE_PARAMS}>{errorMessage}</span>
         {:else if link.length > 0}

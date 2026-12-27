@@ -10,6 +10,9 @@
         "target": "ESNext",
         "useDefineForClassFields": true,
     },
+    "contentMappers": [
+        { "package": "@sveltejs/ts-content-mapper" }
+    ],
     "include": [
         "src/**/*.d.ts",
         "src/**/*.ts",

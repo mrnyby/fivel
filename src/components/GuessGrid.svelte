@@ -22,20 +22,22 @@
         {#each guess.characters as character, j}
             <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
             <div
-                on:click={handleCellClick}
+                onclick={handleCellClick}
                 data-guess-index={i}
                 data-character-index={j}
-                class=guess-cell
-                class:active={
-                    $gameConfig !== null
-                    && !$guessIsCorrect
-                    && $nextGuessIndex === i
-                    && $activeCharacterIndex === j
-                }
-                class:invalid={!guess.isValid}
-                class:submitted={guess.isSubmitted}
-                class:green={character.color === GuessCharacterColor.Green}
-                class:yellow={character.color === GuessCharacterColor.Yellow}
+                class={[
+                    'guess-cell',
+                    {
+                        active: $gameConfig !== null
+                            && !$guessIsCorrect
+                            && $nextGuessIndex === i
+                            && $activeCharacterIndex === j,
+                        invalid: !guess.isValid,
+                        submitted: guess.isSubmitted,
+                        green: character.color === GuessCharacterColor.Green,
+                        yellow: character.color === GuessCharacterColor.Yellow,
+                    },
+                ]}
             >
                 {#if character.value === ""}
                     {character.value}

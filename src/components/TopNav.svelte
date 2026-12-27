@@ -18,15 +18,17 @@
 
 <nav>
     <button
-        class="link-button"
-        class:a-winner-is-you={!$createGameDialogIsVisible && $gameConfig === null}
-        on:click={handleNewGameClick}
+        class={[
+            'link-button',
+            { 'a-winner-is-you': !$createGameDialogIsVisible && $gameConfig === null },
+        ]}
+        onclick={handleNewGameClick}
     >
         New Game
     </button>
     {#if $guessesAreExhausted || $guessIsCorrect}
         <span class="spacer">|</span>
-        <button class="link-button" on:click={handleViewResultsClick}>
+        <button class="link-button" onclick={handleViewResultsClick}>
             View Results
         </button>
     {/if}

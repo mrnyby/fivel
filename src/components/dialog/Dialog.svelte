@@ -1,12 +1,21 @@
 <script lang="ts">
+    import type { Snippet } from "svelte";
     import type { Writable } from "svelte/store";
     import { fade } from "svelte/transition";
 
     import { FADE_PARAMS } from "../../constants";
 
-    export let isVisibleStore: Writable<boolean>;
-    export let title: string;
-    export let titleClass = "";
+    let {
+        isVisibleStore,
+        title,
+        titleClass = "",
+        children,
+    }: {
+        isVisibleStore: Writable<boolean>,
+        title: string,
+        titleClass?: string,
+        children: Snippet,
+    } = $props();
 
     const handleClick = () => {
         $isVisibleStore = false;
@@ -14,21 +23,21 @@
 </script>
 
 {#if $isVisibleStore}
-    <!-- svelte-ignore a11y-interactive-supports-focus -->
+    <!-- svelte-ignore a11y_interactive_supports_focus -->
     <div
-        on:click={handleClick}
-        on:keypress={handleClick}
+        onclick={handleClick}
+        onkeypress={handleClick}
         in:fade={FADE_PARAMS}
         out:fade={FADE_PARAMS}
         class="scrim"
         role="dialog"
     >
-        <dialog on:click={(event) => event.stopPropagation()} on:keypress={(event) => event.stopPropagation()} open>
-            <button on:click={handleClick}>
+        <dialog onclick={(event) => event.stopPropagation()} onkeypress={(event) => event.stopPropagation()} open>
+            <button onclick={handleClick}>
                 <span class="material-icons">close</span>
             </button>
             <h1 class={titleClass}>{title}</h1>
-            <slot></slot>
+            {@render children()}
         </dialog>
     </div>
 {/if}

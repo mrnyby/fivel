@@ -23,47 +23,40 @@
                 }
         }
     };
+
+    const getClass = (key: string) => {
+        const color = $keyColors.get(key);
+        switch (color) {
+            case GuessCharacterColor.Gray:
+                return "gray";
+            case GuessCharacterColor.Green:
+                return "green";
+            case GuessCharacterColor.Yellow:
+                return "yellow";
+            default:
+                return "";
+        }
+    };
 </script>
 
 <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-<div class="keyboard" on:click={handleKeyClick}>
+<div class="keyboard" onclick={handleKeyClick}>
     <div class="row">
         {#each [..."qwertyuiop"] as key}
-            <button
-                class:gray={$keyColors.get(key) === GuessCharacterColor.Gray}
-                class:green={$keyColors.get(key) === GuessCharacterColor.Green}
-                class:yellow={$keyColors.get(key) === GuessCharacterColor.Yellow}
-                data-key={key}
-            >
-                {key}
-            </button>
+            <button class={getClass(key)} data-key={key}>{key}</button>
         {/each}
     </div>
     <div class="row">
         <div class="spacer"></div>
         {#each [..."asdfghjkl"] as key}
-            <button
-                class:gray={$keyColors.get(key) === GuessCharacterColor.Gray}
-                class:green={$keyColors.get(key) === GuessCharacterColor.Green}
-                class:yellow={$keyColors.get(key) === GuessCharacterColor.Yellow}
-                data-key={key}
-            >
-                {key}
-            </button>
+            <button class={getClass(key)} data-key={key}>{key}</button>
         {/each}
         <div class="spacer"></div>
     </div>
     <div class="row">
         <button data-key="enter">enter</button>
         {#each [..."zxcvbnm"] as key}
-            <button
-                class:gray={$keyColors.get(key) === GuessCharacterColor.Gray}
-                class:green={$keyColors.get(key) === GuessCharacterColor.Green}
-                class:yellow={$keyColors.get(key) === GuessCharacterColor.Yellow}
-                data-key={key}
-            >
-                {key}
-            </button>
+            <button class={getClass(key)} data-key={key}>{key}</button>
         {/each}
         <button data-key="delete">delete</button>
     </div>

@@ -36,7 +36,7 @@
 </script>
 
 <!-- svelte-ignore a11y-autofocus a11y-no-noninteractive-element-interactions a11y-no-noninteractive-tabindex -->
-<main autofocus tabindex="0" on:keydown={handleKeyDown}>
+<main autofocus tabindex="0" onkeydown={handleKeyDown}>
     <TopNav />
     <GuessGrid />
     <div class="spacer"></div>

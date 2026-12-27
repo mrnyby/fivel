@@ -7,12 +7,12 @@
     import GuessCharacterColor from "../../util/GuessCharacterColor";
     import Dialog from "./Dialog.svelte";
 
-    let isCopyPopoverOpen = false;
+    let isCopyPopoverOpen = $state(false);
+    let isCopyHtmlPopoverOpen = $state(false);
     let copyPopoverTimeout: number;
-    let isCopyHtmlPopoverOpen = false;
     let copyHtmlPopoverTimeout: number;
 
-    let nGuesses = 0;
+    let nGuesses = $state(0);
     const unsubscribe = guesses.subscribe((guesses) => {
         nGuesses = guesses.filter((guess) => guess.isSubmitted).length
     });
@@ -111,14 +111,14 @@
         <div class="centered smol">{getTimestampString($gameCache.timestamp)}</div>
     {/if}
     <div class="buttons centered">
-        <button class="link-button" on:click={() => handleClick(true)}>
+        <button class="link-button" onclick={() => handleClick(true)}>
             Copy HTML results
             {#if isCopyHtmlPopoverOpen}
                 <span in:fade={FADE_PARAMS} out:fade={FADE_PARAMS} class="popover">🍎🦚</span>
             {/if}
         </button>
         |
-        <button class="link-button" on:click={() => handleClick()}>
+        <button class="link-button" onclick={() => handleClick()}>
             Copy results
             {#if isCopyPopoverOpen}
                 <span in:fade={FADE_PARAMS} out:fade={FADE_PARAMS} class="popover">
